@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { GithubIcon } from './Icons'
@@ -42,24 +43,37 @@ function Card({ project }) {
 
       <ul className="proj__stack">
         {project.stack.map((t) => (
-          <li key={t} className="chip"><span className="chip__dot" />{t}</li>
+          <li key={t} className="chip">
+            <span className="chip__dot" />
+            {t}
+          </li>
         ))}
       </ul>
 
-      {hasLinks && (
-        <div className="proj__foot">
-          {project.github && (
-            <a className="btn btn--ghost" href={project.github} target="_blank" rel="noreferrer">
-              <GithubIcon size={17} /> GitHub
-            </a>
-          )}
-          {project.demo && (
-            <a className="btn btn--ghost" href={project.demo} target="_blank" rel="noreferrer">
-              Live demo <ArrowUpRight size={16} />
-            </a>
-          )}
-        </div>
-      )}
+      <div className="proj__foot">
+        <a
+          href={project.github || undefined}
+          target={project.github ? '_blank' : undefined}
+          rel={project.github ? 'noopener noreferrer' : undefined}
+          className={`project__link ${!project.github ? 'disabled' : ''}`}
+          aria-disabled={!project.github}
+          onClick={!project.github ? (e) => e.preventDefault() : undefined}
+        >
+          <GithubIcon size={16} />
+          GitHub
+        </a>
+
+        {project.demo && (
+          <a
+            className="btn btn--ghost"
+            href={project.demo}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Live demo <ArrowUpRight size={16} />
+          </a>
+        )}
+      </div>
     </article>
   )
 }
@@ -67,8 +81,15 @@ function Card({ project }) {
 export default function Projects() {
   const [filter, setFilter] = useState('all')
 
-  const visible = filter === 'all' ? projects : projects.filter((p) => p.domain === filter)
-  const count = (id) => (id === 'all' ? projects.length : projects.filter((p) => p.domain === id).length)
+  const visible =
+    filter === 'all'
+      ? projects
+      : projects.filter((p) => p.domain === filter)
+
+  const count = (id) =>
+    id === 'all'
+      ? projects.length
+      : projects.filter((p) => p.domain === id).length
 
   return (
     <section id="projects" className="section projects">

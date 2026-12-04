@@ -115,3 +115,25 @@
   .xp__when { grid-column: 2; text-align: left; }
   .xp__card { grid-column: 2; padding: 1.4rem; }
 }
+.xp__links {
+  margin-top: 1.5rem;
+}
+
+.xp__github {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.xp__github:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}

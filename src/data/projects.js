@@ -7,6 +7,7 @@ export const domains = [
   { id: 'ml', label: 'ML & MLOps', color: 'var(--violet)' },
 ]
 
+
 export const projects = [
   {
     id: 'hr-assistant',
@@ -26,7 +27,7 @@ export const projects = [
       { value: '83%', label: 'Faithfulness' },
     ],
     stack: ['Python', 'Pydantic', 'FastAPI', 'LangChain', 'LangGraph', 'Ragas', 'PostgreSQL', 'Qdrant', 'Docker', 'Render'],
-    github: null,
+    github: 'https://github.com/chaimalabbouz/assistant-ia-RH',
     demo: null,
   },
   {
@@ -63,7 +64,7 @@ export const projects = [
       { value: '5.7M', label: 'searches used for training' },
     ],
     stack: ['Python', 'LightGBM', 'DVC', 'MLflow', 'FastAPI', 'Docker', 'GitHub Actions', 'Evidently', 'Prometheus', 'Grafana'],
-    github: null,
+    github: 'https://github.com/chaimalabbouz/expedia_ranking',
     demo: null,
   },
   {
@@ -84,7 +85,7 @@ export const projects = [
     ],
     resultNote: 'The gap shows how much volumetric spatial information matters for this task.',
     stack: ['Python', 'PyTorch', 'NumPy', 'NiBabel', 'Scikit-learn', '2D/3D U-Net', 'Medical Image Processing'],
-    github: null,
+    github: 'https://github.com/chaimalabbouz/hippocampus-segmentation',
     demo: null,
   },
   {
