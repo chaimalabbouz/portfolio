@@ -1,7 +1,8 @@
-import { about } from '../data/profile'
+import { usePreferences } from '../context/PreferencesContext'
 import './About.css'
 
 export default function About() {
+  const { content: { about } } = usePreferences()
   return (
     <section id="about" className="section about">
       <div className="about__intro">

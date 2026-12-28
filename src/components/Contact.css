@@ -28,7 +28,7 @@
   padding-right: 1rem;
   border: 1px solid var(--line);
   border-radius: 18px;
-  background: linear-gradient(180deg, rgba(37, 23, 57, 0.7), rgba(27, 16, 48, 0.7));
+  background: linear-gradient(180deg, rgba(var(--card-top-rgb), 0.7), rgba(var(--card-bottom-rgb), 0.7));
   transition: border-color 0.2s, transform 0.2s;
 }
 .contact__row:hover { border-color: var(--accent-2); transform: translateX(4px); }

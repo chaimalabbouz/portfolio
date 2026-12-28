@@ -16,7 +16,7 @@
   border: 1px solid var(--line);
   border-top: 3px solid var(--c);
   border-radius: var(--radius);
-  background: linear-gradient(180deg, rgba(37, 23, 57, 0.75), rgba(27, 16, 48, 0.75));
+  background: linear-gradient(180deg, rgba(var(--card-top-rgb), 0.75), rgba(var(--card-bottom-rgb), 0.75));
   transition: transform 0.2s, border-color 0.2s;
 }
 .cert:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--c) 60%, transparent); border-top-color: var(--c); }

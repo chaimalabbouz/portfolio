@@ -10,12 +10,13 @@ import Certifications from './components/Certifications'
 import Volunteering from './components/Volunteering'
 import Contact from './components/Contact'
 import Section from './components/Section'
-import { sections } from './data/profile'
+import { usePreferences } from './context/PreferencesContext'
 
 // Sections déjà construites. Les autres affichent un placeholder.
 const pages = { about: About, experience: Experience, education: Education, projects: Projects, skills: Skills, certifications: Certifications, volunteering: Volunteering, contact: Contact }
 
 export default function App() {
+  const { content: { sections } } = usePreferences()
   return (
     <>
       <ScrollProgress />

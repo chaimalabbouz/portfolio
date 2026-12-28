@@ -10,7 +10,9 @@ export const profile = {
     ' systems: ',
     { em: 'LLM apps' },
     ', ',
-    { em: 'agents' },
+    { em: 'RAG pipelines' },
+    ', ',
+    { em: 'AI agents' },
     ' and the ',
     { em: 'vision & ML models' },
     ' behind them.',
@@ -32,7 +34,7 @@ export const about = {
     'I graduated from ENIT as a computer engineer, specialized in Data Science for Intelligent Communications. I work on generative AI, LLM-powered agents, computer vision and machine learning.',
     'What I care about most is the part that comes after the experiment: models that run reliably, are tested, and that people can actually use.',
   ],
-  lookingFor: 'Looking for my first role in GenAI, Computer Vision or ML & MLOps.',
+  lookingFor: 'Looking for my first opportunity as an AI Engineer.',
   domains: [
     { name: 'GenAI, LLMs & Agents', text: 'LLM applications, RAG and agents that use tools to get things done.', color: 'var(--accent)' },
     { name: 'Computer Vision', text: 'Models that read images and video, from training to deployment.', color: 'var(--accent-2)' },
@@ -57,6 +59,7 @@ export const experiences = [
     project: 'AI Assistant for the Automated Generation of Web Applications',
     role: 'AI Engineer Intern · Final-Year Internship',
     company: 'Moonside',
+    github: 'https://github.com/chaimalabbouz/moonpilot-figma-to-fullstack',
     logo: '/logos/moonside.png', // dépose le logo dans public/logos/
     location: 'Tunisia',
     period: 'Feb 2026 – Jul 2026',
@@ -68,6 +71,8 @@ export const experiences = [
       'Designed an Orchestrator–Worker microservices architecture: FastAPI coordinates asynchronous tasks through Celery and Redis to generate CRUD backends and frontend code.',
       'Automated code testing and validation, email notifications and workflow management with n8n.',
       'Implemented prompt injection defenses to protect agents from malicious instructions embedded in user-provided designs and natural-language requirements, ensuring secure code generation and application integrity.',
+      'Containerized services using Docker and Docker Compose, integrated CI/CD workflows with GitHub Actions, and managed development tasks and issue tracking with GitHub Issues.',
+      'Developed an administrative back-office dashboard for monitoring system activity, visualizing generation metrics, and tracking application generation statistics.',
     ],
     metrics: [
       { value: '~10 min', label: 'per generated app' },
@@ -159,13 +164,13 @@ export const skills = [
   {
     title: 'Databases',
     text: 'Relational, document and vector stores for data and retrieval.',
-    color: '#f2d16b',
+    color: 'var(--gold)',
     items: ['SQL', 'PostgreSQL', 'MySQL', 'MongoDB', 'Qdrant (vector DB)'],
   },
   {
     title: 'Backend & Deployment',
     text: 'Serving models and agents through robust, containerized services.',
-    color: '#c4a8ff',
+    color: 'var(--lavender)',
     items: ['Python', 'FastAPI', 'Pydantic', 'Celery', 'Redis', 'Docker', 'Kubernetes', 'n8n', 'React', 'Streamlit', 'Render', 'Neon'],
   },
 ]

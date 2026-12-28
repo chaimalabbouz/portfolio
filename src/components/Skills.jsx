@@ -1,10 +1,11 @@
-import { skills } from '../data/profile'
+import { usePreferences } from '../context/PreferencesContext'
 import './Skills.css'
 
 export default function Skills() {
+  const { content: { skills }, t } = usePreferences()
   return (
     <section id="skills" className="section skills">
-      <h2>Skills</h2>
+      <h2>{t.skills}</h2>
 
       <div className="skills__grid">
         {skills.map((group) => (

@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { education } from '../data/profile'
+import { usePreferences } from '../context/PreferencesContext'
 import './Education.css'
 
 function SchoolLogo({ src, name }) {
+  const { t } = usePreferences()
   const [failed, setFailed] = useState(false)
   // Affiche le sigle complet entre parenthèses (ENIT, IPEIEM) si le logo est absent
   const acronym = name.match(/\(([^)]+)\)/)?.[1] ?? name.slice(0, 2)
@@ -11,16 +12,17 @@ function SchoolLogo({ src, name }) {
       {failed ? (
         <span>{acronym}</span>
       ) : (
-        <img src={src} alt={`${name} logo`} onError={() => setFailed(true)} />
+        <img src={src} alt={`${t.logo} – ${name}`} onError={() => setFailed(true)} />
       )}
     </div>
   )
 }
 
 export default function Education() {
+  const { content: { education }, t } = usePreferences()
   return (
     <section id="education" className="section education">
-      <h2>Education</h2>
+      <h2>{t.education}</h2>
 
       <ul className="edu__list">
         {education.map((e) => (

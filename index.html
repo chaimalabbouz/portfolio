@@ -1,10 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Chaima Labbouz — engineering student focused on generative AI, LLMs, agents and computer vision." />
+    <meta name="description" content="Chaima Labbouz — computer engineer focused on generative AI, LLMs, agents and computer vision." />
     <meta name="theme-color" content="#140b22" />
+    <script>
+      // Applique le thème sauvegardé avant le premier rendu.
+      try {
+        const theme = localStorage.getItem('portfolio-theme')
+        const language = localStorage.getItem('portfolio-language')
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+        if (language === 'fr' || language === 'en') document.documentElement.lang = language
+      } catch {}
+    </script>
     <title>Chaima Labbouz — AI Engineering</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

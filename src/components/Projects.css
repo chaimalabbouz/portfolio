@@ -39,7 +39,7 @@
   border-radius: var(--radius);
   background:
     radial-gradient(420px 160px at 0% 0%, color-mix(in srgb, var(--c) 12%, transparent), transparent 70%),
-    linear-gradient(180deg, rgba(37, 23, 57, 0.75), rgba(27, 16, 48, 0.75));
+    linear-gradient(180deg, rgba(var(--card-top-rgb), 0.75), rgba(var(--card-bottom-rgb), 0.75));
   animation: rise 0.45s ease both;
   transition: transform 0.2s, border-color 0.2s;
 }

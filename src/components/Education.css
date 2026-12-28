@@ -11,7 +11,7 @@
   padding: 2rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: linear-gradient(180deg, rgba(37, 23, 57, 0.7), rgba(27, 16, 48, 0.7));
+  background: linear-gradient(180deg, rgba(var(--card-top-rgb), 0.7), rgba(var(--card-bottom-rgb), 0.7));
 }
 .edu__logo {
   display: grid;
@@ -21,10 +21,10 @@
   padding: 10px;
   border-radius: 20px;
   background: #fff;
-  box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 6px 20px -8px rgba(var(--shadow-rgb), 0.6);
 }
 .edu__logo img { width: 100%; height: 100%; object-fit: contain; }
-.edu__logo span { font-weight: 800; font-size: 1rem; letter-spacing: -0.02em; color: var(--bg); }
+.edu__logo span { font-weight: 800; font-size: 1rem; letter-spacing: -0.02em; color: var(--logo-ink); }
 
 .section .edu__period { font: 500 0.95rem var(--font-mono); color: var(--accent-2); margin-top: 0; }
 .edu h3 { margin-top: 0.4rem; font-size: clamp(1.25rem, 2.4vw, 1.7rem); font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }

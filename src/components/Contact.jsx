@@ -1,15 +1,19 @@
 import { useState } from 'react'
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from './Icons'
-import { profile } from '../data/profile'
+import { usePreferences } from '../context/PreferencesContext'
 import './Contact.css'
 
-const links = [
-  { label: 'LinkedIn', value: 'linkedin.com/in/chaima-labbouz', href: profile.linkedin, Icon: LinkedinIcon },
-  { label: 'GitHub', value: 'github.com/chaimalabbouz', href: profile.github, Icon: GithubIcon },
-]
+function getLinks(profile) {
+  return [
+    { label: 'LinkedIn', value: 'linkedin.com/in/chaima-labbouz', href: profile.linkedin, Icon: LinkedinIcon },
+    { label: 'GitHub', value: 'github.com/chaimalabbouz', href: profile.github, Icon: GithubIcon },
+  ]
+}
 
 export default function Contact() {
+  const { content: { profile }, t } = usePreferences()
+  const links = getLinks(profile)
   const [copied, setCopied] = useState(false)
 
   const copyEmail = async () => {
@@ -26,10 +30,9 @@ export default function Contact() {
     <>
       <section id="contact" className="section contact">
         <div className="contact__intro">
-          <h2>Let&apos;s build something together.</h2>
+          <h2>{t.contactTitle}</h2>
           <p>
-            I&apos;m looking for my first role in GenAI, Computer Vision or ML &amp; MLOps. If you have an
-            opportunity or a project in mind, I&apos;d be glad to hear about it.
+            {t.contactIntro}
           </p>
           <p className="contact__status">
             <span className="about__pulse" />
@@ -43,11 +46,11 @@ export default function Contact() {
             <a href={`mailto:${profile.email}`}>
               <span className="contact__icon"><Mail size={22} /></span>
               <span className="contact__text">
-                <span className="contact__label">Email</span>
+                <span className="contact__label">{t.email}</span>
                 <span className="contact__value">{profile.email}</span>
               </span>
             </a>
-            <button className="icon-btn" onClick={copyEmail} aria-label="Copy email address">
+            <button className="icon-btn" onClick={copyEmail} type="button" aria-label={copied ? t.copied : t.copyEmail} title={copied ? t.copied : t.copyEmail}>
               {copied ? <Check size={18} /> : <Copy size={18} />}
             </button>
           </li>
@@ -69,7 +72,7 @@ export default function Contact() {
 
       <footer className="footer">
         <span>© 2026 {profile.firstName} {profile.lastName}</span>
-        <span>Built with React &amp; Vite</span>
+        <span>{t.builtWith}</span>
       </footer>
     </>
   )

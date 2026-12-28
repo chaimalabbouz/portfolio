@@ -1,15 +1,13 @@
 
 import { useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
 import { GithubIcon } from './Icons'
-import { domains, projects } from '../data/projects'
+import { usePreferences } from '../context/PreferencesContext'
+import ProjectMedia from './ProjectMedia'
 import './Projects.css'
 
-const domainOf = (id) => domains.find((d) => d.id === id)
-
 function Card({ project }) {
-  const d = domainOf(project.domain)
-  const hasLinks = project.github || project.demo
+  const { content: { domains } } = usePreferences()
+  const d = domains.find((domain) => domain.id === project.domain)
 
   return (
     <article className="proj" style={{ '--c': d.color }}>
@@ -63,22 +61,14 @@ function Card({ project }) {
           GitHub
         </a>
 
-        {project.demo && (
-          <a
-            className="btn btn--ghost"
-            href={project.demo}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Live demo <ArrowUpRight size={16} />
-          </a>
-        )}
+        <ProjectMedia projectId={project.id} title={project.title} />
       </div>
     </article>
   )
 }
 
 export default function Projects() {
+  const { content: { domains, projects }, t } = usePreferences()
   const [filter, setFilter] = useState('all')
 
   const visible =
@@ -93,10 +83,10 @@ export default function Projects() {
 
   return (
     <section id="projects" className="section projects">
-      <h2>Projects</h2>
+      <h2>{t.projects}</h2>
 
-      <div className="filters" role="tablist" aria-label="Filter projects by domain">
-        {[{ id: 'all', label: 'All', color: 'var(--text)' }, ...domains].map((f) => (
+      <div className="filters" role="tablist" aria-label={t.filterProjects}>
+        {[{ id: 'all', label: t.all, color: 'var(--text)' }, ...domains].map((f) => (
           <button
             key={f.id}
             role="tab"

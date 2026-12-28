@@ -1,5 +1,15 @@
 /* ───────── Design tokens : change la palette ici, tout le site suit ───────── */
 :root {
+  color-scheme: dark;
+  --card-top-rgb: 37, 23, 57;
+  --card-bottom-rgb: 27, 16, 48;
+  --name-start: #fff;
+  --name-end: #c9b6e6;
+  --chip-bg: rgba(255, 255, 255, 0.03);
+  --shadow-rgb: 0, 0, 0;
+  --gold: #f2d16b;
+  --lavender: #c4a8ff;
+  --logo-ink: #140b22;
   --bg: #140b22;          /* nuit prune */
   --bg-2: #1b1030;
   --surface: #251739;
@@ -15,6 +25,36 @@
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   --nav-h: 76px;
   --radius: 22px;
+}
+
+/* Le même design, avec des couleurs plus claires et des accents lisibles. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #faf6fc;
+  --bg-2: #f2eaf7;
+  --surface: #fff;
+  --line: rgba(62, 32, 91, 0.16);
+  --text: #281936;
+  --muted: #62516f;
+  --accent: #b51661;
+  --accent-2: #9b4617;
+  --accent-ink: #fff;
+  --violet: #6a3fba;
+  --card-top-rgb: 255, 255, 255;
+  --card-bottom-rgb: 246, 239, 251;
+  --name-start: #281936;
+  --name-end: #67448c;
+  --chip-bg: rgba(90, 51, 130, 0.04);
+  --shadow-rgb: 77, 47, 104;
+  --gold: #805b06;
+  --lavender: #6442a2;
+}
+
+@media (max-width: 1280px) {
+  :root { --nav-h: 114px; }
+}
+@media (max-width: 520px) {
+  :root { --nav-h: 100px; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }

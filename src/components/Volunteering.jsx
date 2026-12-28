@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Camera } from 'lucide-react'
-import { volunteering } from '../data/profile'
+import { usePreferences } from '../context/PreferencesContext'
 import './Volunteering.css'
 
 function Photo({ item }) {
@@ -22,11 +22,12 @@ function Photo({ item }) {
 }
 
 export default function Volunteering() {
+  const { content: { volunteering }, t } = usePreferences()
   return (
     <section id="volunteering" className="section volunteering">
-      <h2>Volunteering</h2>
+      <h2>{t.volunteering}</h2>
       <p className="vol__intro">
-        Beyond code: organizing events, creating content and being part of a team that wins together.
+        {t.volunteeringIntro}
       </p>
 
       <div className="vol__grid">

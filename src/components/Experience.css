@@ -13,7 +13,7 @@
 }
 
 .xp__when { display: grid; gap: 0.3rem; align-content: start; text-align: right; padding-top: 0.05rem; }
-.xp__period { font: 500 0.95rem var(--font-mono); color: var(--accent-2); white-space: nowrap; }
+.xp__period { font: 500 0.95rem var(--font-mono); color: var(--accent-2); white-space: normal; }
 .xp__where { color: var(--muted); font-size: 0.95rem; }
 
 .xp__rail { position: relative; }
@@ -52,7 +52,7 @@
   padding: 1.75rem 2rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: linear-gradient(180deg, rgba(37, 23, 57, 0.7), rgba(27, 16, 48, 0.7));
+  background: linear-gradient(180deg, rgba(var(--card-top-rgb), 0.7), rgba(var(--card-bottom-rgb), 0.7));
 }
 .xp__card h3 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
 .section .xp__role { margin-top: 0.4rem; color: var(--accent); font-weight: 500; }
@@ -67,10 +67,10 @@
   padding: 8px;
   border-radius: 16px;
   background: #fff;
-  box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 6px 20px -8px rgba(var(--shadow-rgb), 0.6);
 }
 .xp__logo img { width: 100%; height: 100%; object-fit: contain; }
-.xp__logo span { font-weight: 800; font-size: 1.3rem; color: var(--bg); text-transform: capitalize; }
+.xp__logo span { font-weight: 800; font-size: 1.3rem; color: var(--logo-ink); text-transform: capitalize; }
 
 .section .xp__summary { margin-top: 1.4rem; color: var(--text); max-width: 70ch; line-height: 1.7; }
 
@@ -136,4 +136,11 @@
   border-color: var(--accent);
   color: var(--accent);
   transform: translateY(-2px);
+}
+.xp__links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
 }

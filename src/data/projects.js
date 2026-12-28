@@ -9,6 +9,55 @@ export const domains = [
 
 
 export const projects = [
+    {
+    id: 'financial-intelligence',
+    domain: 'genai',
+    title: 'Multimodal Agentic RAG — Financial Intelligence Platform',
+    context: 'Self-initiated project',
+
+    description:
+      'Designed and developed an advanced Multimodal Agentic RAG system for financial analysis across 700+ SEC filings from 19 publicly traded US companies.',
+
+    highlights: [
+      'Implemented a multi-agent architecture using LangGraph, enabling autonomous reasoning, dynamic tool selection, multi-hop retrieval, and complex financial analysis.',
+
+      'Engineered a multimodal ingestion pipeline for financial documents, including text, tables, charts, images, and structured XBRL data.',
+
+      'Implemented hybrid retrieval combining dense semantic search and sparse BM25 search with Qdrant.',
+
+      'Developed financial reasoning capabilities, automatic query clarification, false-premise detection, and deterministic Python-based calculations.',
+
+      'Ensured answer traceability through clickable citations and source-level evidence.',
+
+      'Developed a secure, interactive financial chatbot with real-time agent execution tracking, conversation history, and evidence visualization using FastAPI, React, and PostgreSQL.',
+
+      'Evaluated RAG and agent performance using Ragas and LLM-as-a-Judge.',
+    ],
+
+    results: [
+      { value: '88%', label: 'Context Recall' },
+      { value: '81%', label: 'Faithfulness' },
+      { value: '81%', label: 'Tool Call F1' },
+      { value: '78%', label: 'Answer Relevancy' },
+    ],
+
+    stack: [
+      'Python',
+      'LangGraph',
+      'LangChain',
+      'Ollama',
+      'Qdrant',
+      'PostgreSQL',
+      'MinIO',
+      'FastAPI',
+      'React',
+      'Ragas',
+      'Docker',
+    ],
+
+    github: "https://github.com/chaimalabbouz/finance-project",
+    demo: null,
+  },
   {
     id: 'hr-assistant',
     domain: 'genai',

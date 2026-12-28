@@ -11,7 +11,7 @@
   border-radius: var(--radius);
   background:
     radial-gradient(420px 160px at 0% 0%, color-mix(in srgb, var(--c) 12%, transparent), transparent 70%),
-    linear-gradient(180deg, rgba(37, 23, 57, 0.75), rgba(27, 16, 48, 0.75));
+    linear-gradient(180deg, rgba(var(--card-top-rgb), 0.75), rgba(var(--card-bottom-rgb), 0.75));
 }
 .skill h3 { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.015em; }
 .section .skill__text { margin-top: 0.4rem; font-size: 0.98rem; }

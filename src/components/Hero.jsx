@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { ArrowUpRight, Mail } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from './Icons'
-import { profile } from '../data/profile'
+import { usePreferences } from '../context/PreferencesContext'
 import './Hero.css'
 
 function Avatar() {
+  const { content: { profile } } = usePreferences()
   const [failed, setFailed] = useState(false)
   const initials = profile.firstName[0] + profile.lastName[0]
   return (
@@ -20,6 +21,7 @@ function Avatar() {
 }
 
 export default function Hero() {
+  const { content: { profile }, t } = usePreferences()
   const goTo = (id) => (e) => {
     e.preventDefault()
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
@@ -46,10 +48,10 @@ export default function Hero() {
 
         <div className="hero__cta">
           <a className="btn btn--primary btn--lg" href="#projects" onClick={goTo('projects')}>
-            View selected work <ArrowUpRight size={18} />
+            {t.viewWork} <ArrowUpRight size={18} />
           </a>
           <a className="btn btn--ghost btn--lg" href="#contact" onClick={goTo('contact')}>
-            Get in touch
+            {t.getInTouch}
           </a>
         </div>
 
@@ -63,24 +65,24 @@ export default function Hero() {
         </ul>
       </div>
 
-      <aside className="hero__card card" aria-label="Profile summary">
+      <aside className="hero__card card" aria-label={t.profileSummary}>
         <Avatar />
 
         <dl className="card__facts">
-          <div><dt>Role</dt><dd>{profile.role}</dd></div>
-          <div><dt>School</dt><dd>{profile.school}</dd></div>
-          <div><dt>Location</dt><dd>{profile.location}</dd></div>
-          <div><dt>Focus</dt><dd>{profile.focus}</dd></div>
+          <div><dt>{t.role}</dt><dd>{profile.role}</dd></div>
+          <div><dt>{t.school}</dt><dd>{profile.school}</dd></div>
+          <div><dt>{t.location}</dt><dd>{profile.location}</dd></div>
+          <div><dt>{t.focus}</dt><dd>{profile.focus}</dd></div>
         </dl>
 
         <ul className="card__links">
-          <li><a href={`mailto:${profile.email}`}><Mail size={20} /> Email</a></li>
+          <li><a href={`mailto:${profile.email}`}><Mail size={20} /> {t.email}</a></li>
           <li><a href={profile.linkedin} target="_blank" rel="noreferrer"><LinkedinIcon /> LinkedIn</a></li>
           <li><a href={profile.github} target="_blank" rel="noreferrer"><GithubIcon /> GitHub</a></li>
         </ul>
 
         <div className="card__status">
-          <span>status</span>
+          <span>{t.status}</span>
           <span><i className="card__pulse" /> {profile.status}</span>
         </div>
 

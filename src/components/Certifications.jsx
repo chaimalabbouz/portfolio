@@ -1,26 +1,28 @@
 import { useState } from 'react'
 import { Award, ArrowUpRight } from 'lucide-react'
-import { certifications } from '../data/profile'
+import { usePreferences } from '../context/PreferencesContext'
 import './Certifications.css'
 
 function Preview({ src, title }) {
+  const { t } = usePreferences()
   const [failed, setFailed] = useState(false)
   return (
     <div className="cert__media">
       {failed ? (
         <span className="cert__placeholder" aria-hidden="true"><Award size={34} /></span>
       ) : (
-        <img src={src} alt={`${title} certificate`} loading="lazy" onError={() => setFailed(true)} />
+        <img src={src} alt={`${t.certificate} – ${title}`} loading="lazy" onError={() => setFailed(true)} />
       )}
     </div>
   )
 }
 
 export default function Certifications() {
+  const { content: { certifications }, t } = usePreferences()
   return (
     <section id="certifications" className="section certs">
-      <h2>Certificates</h2>
-      <p className="certs__intro">Online courses and tracks, each with a verifiable statement of accomplishment.</p>
+      <h2>{t.certifications}</h2>
+      <p className="certs__intro">{t.certificatesIntro}</p>
 
       <ul className="certs__grid">
         {certifications.map((c) => (
@@ -30,7 +32,7 @@ export default function Certifications() {
               <span className="cert__body">
                 <span className="cert__issuer">{c.issuer}</span>
                 <span className="cert__title">{c.title}</span>
-                <span className="cert__link">View certificate <ArrowUpRight size={15} /></span>
+                <span className="cert__link">{t.viewCertificate} <ArrowUpRight size={15} /></span>
               </span>
             </a>
           </li>
